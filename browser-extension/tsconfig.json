@@ -1,0 +1,1 @@
+{"extends":"../tsconfig.json","compilerOptions":{"types":["chrome","node","vite/client"]},"include":["src","../src/desktop/model.ts","../src/cues","../src/motion.ts","../src/preferences.ts","../shared"]}

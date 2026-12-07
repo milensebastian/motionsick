@@ -1,0 +1,16 @@
+node_modules
+dist
+.git
+.env
+*.log
+.npm-cache
+
+.tools
+dist-desktop
+src-tauri/target
+browser-extension/dist
+browser-extension/releases
+test-results
+playwright-report
+.env.*
+!.env.example

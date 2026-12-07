@@ -1,0 +1,13 @@
+{
+ "manifest_version":3,"name":"Motion Sickness","version":"1.0.0",
+ "description":"Comfort Zone peripheral motion cues, driven by your phone. Experimental assistance, not medical treatment.",
+ "minimum_chrome_version":"116",
+ "permissions":["storage","scripting"],
+ "optional_host_permissions":["http://*/*","https://*/*"],
+ "background":{"service_worker":"background.js"},
+ "action":{"default_title":"Motion Sickness","default_popup":"popup.html"},
+ "options_ui":{"page":"options.html","open_in_tab":true},
+ "icons":{"32":"icons/32.png","128":"icons/128.png"},
+ "commands":{"stop":{"suggested_key":{"default":"Alt+Shift+X"},"description":"Stop all Motion Sickness cues"}},
+ "content_security_policy":{"extension_pages":"script-src 'self'; object-src 'none'; connect-src https: wss: http://localhost:* ws://localhost:* http://127.0.0.1:* ws://127.0.0.1:*"}
+}
