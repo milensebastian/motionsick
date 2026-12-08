@@ -41,3 +41,6 @@ test('real extension pairing deduplicates requests, authenticates and restores s
   restored.engine.sensorStatus('hidden');assert(!restored.engine.start());
  }finally{globalThis.fetch=fetchOriginal;phone?.disconnect();restored?.disconnect();client.disconnect();await relay.close();}
 });
+
+import {DEFAULT_RELAY,savedRelay} from '../browser-extension/src/shared/config.ts';
+test('new installs use the hosted relay and preserve an existing custom relay',()=>{for(const value of [undefined,null,'','  ',123])assert.equal(savedRelay(value),DEFAULT_RELAY);assert.equal(savedRelay('https://custom.example'),'https://custom.example');});

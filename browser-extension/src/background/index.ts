@@ -2,14 +2,15 @@ import {ExtensionSession,type Saved} from '../shared/session';
 import {website,controlPage} from '../shared/policy';
 import {parsePreferences,settingsSchema} from '../../../src/preferences';
 import {relayOrigin} from '../../../src/desktop/model';
+import {DEFAULT_RELAY,savedRelay} from '../shared/config';
 
-const run=crypto.randomUUID();let selection=0;let wasActive=false;let seq=0,enabled=false,activeTab:number|undefined,error='',origin='';
+const run=crypto.randomUUID();let selection=0;let wasActive=false;let seq=0,enabled=false,activeTab:number|undefined,error='',origin=DEFAULT_RELAY;
 const ports=new Map<chrome.runtime.Port,number>();
 const sessionStore=chrome.storage.session;
 const session=new ExtensionSession(async value=>{if(sessionStore)await sessionStore.set({session:value});});
 const loaded=(async()=>{
  if(sessionStore?.setAccessLevel)await sessionStore.setAccessLevel({accessLevel:'TRUSTED_CONTEXTS'});
- const saved=await chrome.storage.local.get(['settings','enabled','origin']);enabled=saved.enabled===true;origin=typeof saved.origin==='string'?saved.origin:'';session.engine.settings=parsePreferences(saved.settings);
+ const saved=await chrome.storage.local.get(['settings','enabled','origin']);enabled=saved.enabled===true;origin=savedRelay(saved.origin);session.engine.settings=parsePreferences(saved.settings);
  if(sessionStore){const previous=(await sessionStore.get('session')).session as Saved|undefined;if(previous&&await chrome.permissions.contains({origins:[`${relayOrigin(previous.origin)}/*`]}))session.restore(previous);}
  await selectTab();
 })().catch(()=>{error='Saved session unavailable. Pair again.';});

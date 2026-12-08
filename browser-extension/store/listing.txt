@@ -1,0 +1,54 @@
+Name: Motion Sickness
+Summary: Phone-driven peripheral motion cues for supported webpages. Pair, calibrate and control your visual reference.
+Suggested category: Accessibility
+Language: English
+Price: Free
+Visibility: Public
+Homepage / support: https://motionsick.onrender.com/support.html
+Privacy policy: https://motionsick.onrender.com/privacy.html
+
+DESCRIPTION
+Motion Sickness adds subtle peripheral motion cues to supported desktop browser webpages, using a paired phone as the motion reference.
+
+Connect your phone by scanning a QR code. Enable motion sensors on the phone, allow webpage overlays, calibrate while holding the phone still, and start when you are ready. The hosted relay address is included; no local server setup is needed.
+
+Features:
+- Smooth indicators that enter and leave the edges of the page.
+- Adjustable intensity, dot size, speed, spacing, smoothing and edge placement.
+- Automatic contrast plus manual colour choices.
+- One phone connection shared across supported tabs.
+- Stop from the popup, Escape on a supported page, or the configurable Alt+Shift+X shortcut.
+
+The phone page must stay open, visible and unlocked. After interruption or suspension, fresh readings and calibration are required before resuming. Browser settings, extension stores, built-in PDF viewers and other restricted pages cannot display cues. The extension works within webpages, not across other desktop apps.
+
+Website access is optional and requested when enabling overlays. Page text, browsing history and screenshots are not transmitted. Phone motion data is relayed live; the application does not record motion readings. See our privacy policy for local storage, session credentials and hosting metadata.
+
+The default free relay can take about a minute to wake after inactivity. Open Settings & help to pair in a persistent tab. You can use a custom HTTPS relay if preferred.
+
+Experimental assistance, not medical treatment. Effectiveness is not established. Stop if uncomfortable. Not affiliated with Apple.
+
+SINGLE PURPOSE
+Display phone-driven peripheral motion cues in supported browser webpages, with pairing, calibration and user-controlled appearance and Stop controls.
+
+PERMISSION JUSTIFICATIONS
+storage: Save local appearance, enabled preference and relay address; hold authenticated session credentials in trusted session storage. No browsing data is uploaded through storage.
+scripting: Inject the packaged overlay renderer into supported webpages after the user explicitly enables overlays.
+Optional host access: Contact the selected HTTPS relay and inject cues into ordinary HTTP/HTTPS pages as users change tabs. Permission is requested by explicit user action. Restricted pages are excluded. CSS background colours and the active tab URL are processed locally; webpage content and URLs are not transmitted.
+Remote code: No remotely hosted executable code. JavaScript, React and Socket.IO client code are bundled. The relay supplies validated data, not code to execute.
+
+REVIEWER TEST INSTRUCTIONS
+Use current desktop Chrome and an iPhone Safari or Android Chrome phone with motion sensors. No account or test password is required.
+1. Open the extension; the default address is https://motionsick.onrender.com.
+2. Select Pair phone / Generate QR and allow relay access. Keep the panel open; the free server can need about a minute to wake. Settings & help opens a persistent tab.
+3. Scan the QR on the phone, open in its browser, tap Enable motion sensors and allow the sensor permission.
+4. Select Enable webpage overlays and approve website access.
+5. Hold the phone still, select Calibrate, wait for completion, then Start / Resume.
+6. Open an ordinary webpage and gently move the phone to see peripheral cues. Test Escape and the Stop button.
+7. Lock the phone or leave its page to verify cues stop; return, re-enable sensors, recalibrate and Resume.
+8. If a session expired or the server restarted, generate a fresh QR.
+The extension does not offer a synthetic sensor demo; the web app's demo is separate.
+
+DATA DISCLOSURE NOTES FOR DASHBOARD
+Do not select "no user data handled": local processing is also data handling under Chrome Web Store policy.
+Disclose authentication information (pairing/session credentials); local web history/website content handling (active URL filtering and CSS background inspection); and phone motion/orientation data plus infrastructure network metadata. Match these to the exact categories and definitions shown in the current dashboard, conservatively disclosing health-related sensor data and IP metadata where applicable. No sale, advertising or creditworthiness use. Review the final selections against public/privacy.html before submission.
+No analytics or account collection. Local-only processing must not be described as remote browsing-history collection. Never claim Render keeps no infrastructure logs.

@@ -45,7 +45,7 @@ test('packaged extension: pairing, real tabs, reload, Stop, worker restart and l
 test('unmodified package starts with optional permissions ungranted and cannot Start',async()=>{
  const profile=await mkdtemp(resolve('.tools/extension-permission-'));const extension=resolve('browser-extension/dist/chrome');
  const context=await chromium.launchPersistentContext(profile,{channel:'chromium',headless:true,args:[`--disable-extensions-except=${extension}`,`--load-extension=${extension}`]});
- try{const worker=context.serviceWorkers()[0]??await context.waitForEvent('serviceworker');const page=await context.newPage();await page.goto(`chrome-extension://${new URL(worker.url()).host}/popup.html`);await expect(page.getByRole('heading',{name:'Motion Sickness',exact:true})).toBeVisible();expect(await worker.evaluate(()=>chrome.permissions.contains({origins:['https://*/*']}))).toBe(false);await expect(page.getByRole('button',{name:'Start / Resume'})).toBeDisabled();}finally{await context.close();}
+ try{const worker=context.serviceWorkers()[0]??await context.waitForEvent('serviceworker');const page=await context.newPage();await page.goto(`chrome-extension://${new URL(worker.url()).host}/popup.html`);await expect(page.getByRole('heading',{name:'Motion Sickness',exact:true})).toBeVisible();expect(await worker.evaluate(()=>chrome.permissions.contains({origins:['https://*/*']}))).toBe(false);await expect(page.getByRole('button',{name:'Start / Resume'})).toBeDisabled();await expect(page.getByLabel('Relay HTTPS address')).toHaveValue('https://motionsick.onrender.com');await expect(page.getByRole('link',{name:'Privacy',exact:true})).toHaveAttribute('href','https://motionsick.onrender.com/privacy.html');}finally{await context.close();}
 });
 
 

@@ -13,7 +13,10 @@ export class ExtensionSession {
  }
  private async create(value:string){
   const origin=relayOrigin(value);this.disconnect();const generation=this.generation;
-  const response=await fetch(`${origin}/api/extension/sessions`,{method:'POST',signal:AbortSignal.timeout(10000)});
+  // A free hosted relay can take about a minute to wake after inactivity.
+  let response:Response;
+  try{response=await fetch(`${origin}/api/extension/sessions`,{method:'POST',signal:AbortSignal.timeout(90000)});}
+  catch{throw new Error('The relay did not respond. Open its HTTPS address, wait for it to wake, then generate a new QR. Check your internet connection if it still fails.');}
   if(!response.ok)throw new Error(response.status===404?'Update the relay to support extensions.':'Pairing failed. Check relay address and permissions.');
   const session=sessionSchema.parse(await response.json());if(generation!==this.generation)return;
   this.saved={origin,session};await this.save(this.saved);if(generation!==this.generation)return;
